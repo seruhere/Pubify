@@ -51,7 +51,7 @@ enum class AnnotationSortMode(val displayName: String) {
 data class HighlightColorPreset(
     val colorHex: Long,
     val label: String,
-    val darkModeColorHex: Long
+    val darkModeColorHex: Long,
 )
 
 object AnnotationColors {
@@ -80,7 +80,7 @@ object AnnotationColors {
      */
     fun resolveFillColor(colorHex: Long, isDarkTheme: Boolean): Color {
         val preset = presets.firstOrNull { it.colorHex == colorHex }
-        val base = Color(if (isDarkTheme && preset != null) preset.darkModeColorHex else colorHex)
+        val base = Color(if (isDarkTheme && (preset != null)) preset.darkModeColorHex else colorHex)
         return if (isDarkTheme) {
             base.copy(alpha = 0.34f)
         } else {
